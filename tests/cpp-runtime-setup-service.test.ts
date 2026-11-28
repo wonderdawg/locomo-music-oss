@@ -203,7 +203,7 @@ describe("C++ runtime preflight and download resume", () => {
       ready: false,
       running: false,
       downloadedBytes: 0,
-      downloadTotalBytes: 10_884_718_272,
+      downloadTotalBytes: 13_434_246_208,
       errorCode: "insufficient-disk",
       error: "C++ Q8 setup needs 16.0 GB free; 4.0 GB is available.",
       freeBytes: 4 * 1024 ** 3,

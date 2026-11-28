@@ -26,7 +26,7 @@ afterEach(async () => {
 });
 
 describe("pinned C++ Q8 runtime manifest", () => {
-  it("pins the validated source, submodule, helper inventory, and four model files", () => {
+  it("pins the validated source, submodule, helper inventory, and five model files", () => {
     expect(CPP_Q8_RUNTIME_MANIFEST.source).toMatchObject({
       revision: "fa337757a0a0d4a576d129bb45dbef00ceced73c",
       ggmlRevision: "c044c6f03892f9d5e98213b05f8afea1f8b0d3c9",
@@ -51,6 +51,10 @@ describe("pinned C++ Q8 runtime manifest", () => {
       [
         "acestep-v15-xl-turbo-Q8_0.gguf",
         "4f1044fb646374fb5730e10f64325766883eb2fc02a643c1b403f2d61f39dc19",
+      ],
+      [
+        "acestep-v15-sft-Q8_0.gguf",
+        "17f1984e48aaab27b3eb8ccbf0b754a6656e677884c60ea7003845cfc0059b70",
       ],
       [
         "Qwen3-Embedding-0.6B-Q8_0.gguf",

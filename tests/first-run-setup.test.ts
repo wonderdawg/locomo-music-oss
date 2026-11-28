@@ -113,7 +113,7 @@ describe("non-blocking first-run setup", () => {
       "status.completedSteps / status.totalSteps",
     );
     expect(renderer).toContain("data-runtime-setup-bytes");
-    expect(renderer).toContain("Downloads about 10.9 GB. Requires 16 GB");
+    expect(renderer).toContain("Downloads about 13.4 GB. Requires 16 GB");
     expect(renderer).toContain(
       "If you close Locomo, setup will continue when you reopen it.",
     );

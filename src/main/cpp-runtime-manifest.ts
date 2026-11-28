@@ -59,10 +59,12 @@ export interface CppRuntimeManifest {
   };
 }
 
+export const MATH_ROCK_SYNTH_MODEL = "acestep-v15-sft-Q8_0.gguf";
+
 export const CPP_Q8_RUNTIME_MANIFEST = deepFreeze({
   schemaVersion: 1,
   minimumFreeBytes: 16 * gibibyte,
-  estimatedInstalledBytes: 10_889_701_872,
+  estimatedInstalledBytes: 13_439_229_808,
   source: {
     repository: "https://github.com/ServeurpersoCom/acestep.cpp.git",
     revision: "fa337757a0a0d4a576d129bb45dbef00ceced73c",
@@ -135,6 +137,14 @@ export const CPP_Q8_RUNTIME_MANIFEST = deepFreeze({
         bytes: 5_305_828_736,
         sha256:
           "4f1044fb646374fb5730e10f64325766883eb2fc02a643c1b403f2d61f39dc19",
+      },
+      {
+        fileName: MATH_ROCK_SYNTH_MODEL,
+        role: "math-rock-dit",
+        quantization: "Q8_0",
+        bytes: 2_549_527_936,
+        sha256:
+          "17f1984e48aaab27b3eb8ccbf0b754a6656e677884c60ea7003845cfc0059b70",
       },
       {
         fileName: "Qwen3-Embedding-0.6B-Q8_0.gguf",

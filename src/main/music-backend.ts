@@ -6,6 +6,7 @@ import type {
 } from "../shared/app-contract";
 import {
   CPP_Q8_RUNTIME_MANIFEST,
+  MATH_ROCK_SYNTH_MODEL,
   resolveCppRuntimeLocations,
 } from "./cpp-runtime-manifest";
 import { CppRuntimeSetupService } from "./cpp-runtime-setup";
@@ -108,7 +109,7 @@ export function createActiveMusicBackend(options: {
     seedLibraryRoot: options.seedLibraryRoot,
   });
   return {
-    model: "ACE-Step XL Q8 + 4B Q8",
+    model: "ACE-Step XL Turbo / SFT Q8 + 4B Q8",
     musicService,
     profile: options.profile,
     runtimeRoot,
@@ -155,7 +156,7 @@ function assertCppRuntimeProof(
     proof.backendProfile !== "cpp-q8" ||
     proof.sourceRevision !== CPP_Q8_RUNTIME_MANIFEST.source.revision ||
     proof.mainModel.path !==
-      path.join(runtime.models, "acestep-v15-xl-turbo-Q8_0.gguf") ||
+      path.join(runtime.models, proof.request.model) ||
     proof.mainModel.repository !==
       CPP_Q8_RUNTIME_MANIFEST.models.repository ||
     proof.mainModel.revision !==
@@ -168,7 +169,7 @@ function assertCppRuntimeProof(
       CPP_Q8_RUNTIME_MANIFEST.models.revision ||
     proof.planner.backend !== "gguf-q8" ||
     !proof.planner.healthInitialized ||
-    proof.request.model !== "acestep-v15-xl-turbo-Q8_0.gguf" ||
+    !["acestep-v15-xl-turbo-Q8_0.gguf", MATH_ROCK_SYNTH_MODEL].includes(proof.request.model) ||
     !cpp ||
     cpp.ggmlRevision !== CPP_Q8_RUNTIME_MANIFEST.source.ggmlRevision ||
     cpp.helperSha256 !== bundledHelperSha256 ||
