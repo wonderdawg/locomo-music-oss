@@ -5,6 +5,7 @@ import type {
 import {
   EXISTING_BOLLYWOOD_HOUSE_CATEGORY_KEY,
   EXISTING_CATEGORY_IDENTITIES,
+  MATH_ROCK_CATEGORY_KEY,
   EXISTING_HOUSE_CATEGORY_KEY,
   EXISTING_LATIN_HOUSE_CATEGORY_KEY,
   EXISTING_LATIN_TECHNO_CATEGORY_KEY,
@@ -123,6 +124,17 @@ const FUTURE_FRENCH_HOUSE_LYRICS_OFF_PROMPT =
   );
 
 const incomingExistingCategories = Object.freeze([
+  {
+    behavior: { promptKind: "fixed", duration: 180 },
+    fixedPrompt: {
+      production: "Instrumental progressive math rock with bright chorus-clean electric guitars, hybrid-picked arpeggios, two-handed tapping and melodic slap bass. Two guitars trade a syncopated hook and vary its answer over sixteen bars. A four-on-the-floor kick gives way to displaced snare accents and tumbling live tom fills, then a half-time pocket before the final full-band hit. Wide stereo, no vocals.",
+      vocals: "",
+    },
+    group: "Rock",
+    key: MATH_ROCK_CATEGORY_KEY,
+    name: "Math Rock",
+    set: "existing",
+  },
   {
     artist: "Taylor Swift",
     artwork: Object.freeze({

@@ -13,7 +13,7 @@ import type {
   MusicGenerationRequest,
   MusicTrack,
 } from "../shared/app-contract";
-import { EXISTING_INDIE_POP_CATEGORY_KEY } from "../shared/music-categories";
+import { EXISTING_INDIE_POP_CATEGORY_KEY, MATH_ROCK_CATEGORY_KEY } from "../shared/music-categories";
 import {
   readRetainedAnotherTakeSource,
   type RetainedPlannerRequest,
@@ -86,6 +86,7 @@ export function createCppGenerationPayload(
   input: MusicGenerationRequest,
   seed: number,
 ) {
+  const mathRock = input.mode === "create" && input.categoryKey === MATH_ROCK_CATEGORY_KEY;
   return {
     caption: input.prompt,
     lyrics:
@@ -93,7 +94,7 @@ export function createCppGenerationPayload(
     bpm: input.bpm ?? 0,
     duration: input.duration,
     keyscale: input.keyScale ?? "",
-    timesignature: "",
+    timesignature: mathRock ? "4" : "",
     vocal_language: resolveMusicVocalLanguage(input),
     seed,
     lm_batch_size: 1,
@@ -111,7 +112,7 @@ export function createCppGenerationPayload(
     dcw_scaler: 0,
     dcw_high_scaler: 0,
     dcw_mode: "low",
-    audio_cover_strength: input.mode === "cover" ? 1 : 0.2,
+    audio_cover_strength: input.mode === "cover" || mathRock ? 1 : 0.2,
     cover_noise_strength: 0,
     repainting_start:
       input.mode === "extend"

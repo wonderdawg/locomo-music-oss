@@ -56,7 +56,7 @@ describe("category-first controls", () => {
       '"grid-cols-3 auto-rows-[minmax(92px,1fr)] overflow-y-auto"',
     );
     expect(categoryPane).toContain(
-      '"grid-cols-[repeat(20,minmax(0,1fr))] grid-rows-[repeat(2,196px)_repeat(3,130.5px)] content-start overflow-hidden"',
+      '"grid-cols-[repeat(20,minmax(0,1fr))] grid-rows-[repeat(2,196px)_repeat(4,96px)] content-start overflow-hidden"',
     );
     expect(source).toContain(
       "width: `${paneLayout().left}px`,",
@@ -112,13 +112,13 @@ describe("category-first controls", () => {
     );
 
     expect(source).toContain(
-      '"grid-cols-[repeat(20,minmax(0,1fr))] grid-rows-[repeat(2,196px)_repeat(3,130.5px)] content-start overflow-hidden"',
+      '"grid-cols-[repeat(20,minmax(0,1fr))] grid-rows-[repeat(2,196px)_repeat(4,96px)] content-start overflow-hidden"',
     );
     expect(source).not.toContain(
       "grid-rows-[repeat(2,minmax(0,1.5fr))_repeat(3,minmax(0,1fr))]",
     );
     expect(source).toContain('"col-span-10"');
-    expect(source).toContain('"col-span-4"');
+    expect(source).toContain('"col-span-5"');
     expect(source).toContain('data-category-card={');
     expect(source).toContain('data-station-artwork={artwork()}');
     expect(source).toContain(

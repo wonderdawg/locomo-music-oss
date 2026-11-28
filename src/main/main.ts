@@ -699,7 +699,7 @@ async function runSmokeVerification(window: BrowserWindow): Promise<void> {
         window.getContentBounds().width &&
       !rendererResult.setupOverlayPresent &&
       rendererResult.stationArtworkLoaded &&
-      rendererResult.stationCount === 30;
+      rendererResult.stationCount === 20;
 
     if (
       rendererResult.bridgeStatus !== "ready" ||

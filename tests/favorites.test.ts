@@ -138,7 +138,7 @@ describe("Favorites collection", () => {
     ];
 
     expect(tiles).toHaveLength(categories.length - 1);
-    expect(tiles).toHaveLength(19);
+    expect(tiles).toHaveLength(20);
     expect(tiles.slice(0, 4).map((tile) => tile.key)).toEqual(
       featuredKeys,
     );

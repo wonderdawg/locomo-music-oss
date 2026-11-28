@@ -681,6 +681,11 @@ describe("V2.3 station variation", () => {
         5,
       );
 
+      if (station === "Math Rock") {
+        expect(vocal).toEqual(instrumental);
+        expect(instrumental).toMatchObject({ lyrics: "", bpm: 150, keyScale: "F# minor", duration: 180 });
+        return;
+      }
       expect(vocal).toMatchObject({
         mode: "create",
         station,

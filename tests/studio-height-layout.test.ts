@@ -156,7 +156,7 @@ describe("studio height layout", () => {
       '"--category-pane-inline-padding": `${paneLayout().categoryInlinePadding}px`',
     );
     expect(source).toContain(
-      '"grid-cols-[repeat(20,minmax(0,1fr))] grid-rows-[repeat(2,196px)_repeat(3,130.5px)] content-start overflow-hidden"',
+      '"grid-cols-[repeat(20,minmax(0,1fr))] grid-rows-[repeat(2,196px)_repeat(4,96px)] content-start overflow-hidden"',
     );
     expect(source).toMatch(
       /class="locomo-studio[^\"]*overflow-hidden/,

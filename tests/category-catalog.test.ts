@@ -139,7 +139,7 @@ function withoutCategoryKey<T extends { readonly categoryKey: unknown }>(
 describe("genre-set catalogs", () => {
   it("retires the removed stations while preserving the accepted additions", () => {
     expect(locomoMusicCategoryCatalogs.existing.label).toBe("Existing");
-    expect(locomoMusicCategoryCatalogs.existing.categories).toHaveLength(20);
+    expect(locomoMusicCategoryCatalogs.existing.categories).toHaveLength(21);
     expect(locomoMusicCategoryCatalogs.experimental.categories).toHaveLength(
       5,
     );
@@ -152,7 +152,7 @@ describe("genre-set catalogs", () => {
           catalog.categories.map((category) => category.key),
         ),
       ).size,
-    ).toBe(25);
+    ).toBe(26);
     expect(
       locomoMusicCategoryCatalogs.experimental.categories.map(
         (category) => category.key,

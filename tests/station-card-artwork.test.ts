@@ -16,6 +16,7 @@ const expectedArtwork = Object.freeze({
   "existing/latin-house": "./assets/station-masks/latin-house.svg",
   "existing/house": "./assets/station-masks/house.svg",
   favorites: "./assets/station-masks/favorites.svg",
+  "existing/math-rock": "./assets/station-masks/math-rock.svg",
   "existing/synth-pop": "./assets/station-masks/synth-pop.svg",
   "existing/indie-pop": "./assets/station-masks/indie-pop.svg",
   "existing/classic-rock": "./assets/station-masks/classic-rock.svg",
@@ -36,6 +37,7 @@ const expectedArtwork = Object.freeze({
 });
 
 const expectedSvgHashes = Object.freeze({
+  "math-rock.svg": "5271730df10cb78969dcc1e2c99fd14623984ab55744978146a7691a212848a1",
   "boom-bap.svg":
     "3fd5cacabd5c2fb7e3571fb99e40be15fe53738b75654df88dfbfe17b5c961e7",
   "cinematic-hip-hop.svg":
@@ -77,7 +79,7 @@ const expectedSvgHashes = Object.freeze({
 });
 
 describe("station card SVG artwork", () => {
-  it("maps one distinct approved SVG to each of the 19 visible cards", () => {
+  it("maps one distinct approved SVG to each of the 20 visible cards", () => {
     const visibleArtworkKeys = visibleCategoryTiles(
       locomoMusicCategoryCatalogs.existing.categories,
       "existing",
@@ -85,7 +87,7 @@ describe("station card SVG artwork", () => {
       .map((tile) => tile.key);
 
     expect(locomoMusicStationCardArtwork).toEqual(expectedArtwork);
-    expect(new Set(Object.values(expectedArtwork)).size).toBe(19);
+    expect(new Set(Object.values(expectedArtwork)).size).toBe(20);
     expect(new Set(visibleArtworkKeys)).toEqual(
       new Set(Object.keys(expectedArtwork)),
     );
@@ -105,7 +107,7 @@ describe("station card SVG artwork", () => {
     ).toBeUndefined();
   });
 
-  it("keeps the 19 approved masters as path-only currentColor vectors", async () => {
+  it("keeps the 20 approved masters as path-only currentColor vectors", async () => {
     const assetDirectory = new URL(
       "../src/renderer/public/assets/station-masks/",
       import.meta.url,
