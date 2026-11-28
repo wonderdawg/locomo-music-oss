@@ -131,6 +131,9 @@ export class CppRuntimeSetupService {
 
   async getStatus(): Promise<RuntimeSetupStatus> {
     await this.initialize();
+    if (this.status.ready || this.status.phase === "error") {
+      await this.setupRun;
+    }
     return { ...this.status };
   }
 
