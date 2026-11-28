@@ -13,6 +13,7 @@ export const locomoMusicStationCardArtwork: Readonly<
   "existing/latin-house": `${STATION_MASK_ROOT}/latin-house.svg`,
   "existing/house": `${STATION_MASK_ROOT}/house.svg`,
   favorites: `${STATION_MASK_ROOT}/favorites.svg`,
+  "existing/math-rock": `${STATION_MASK_ROOT}/math-rock.svg`,
   "existing/synth-pop": `${STATION_MASK_ROOT}/synth-pop.svg`,
   "existing/indie-pop": `${STATION_MASK_ROOT}/indie-pop.svg`,
   "existing/classic-rock": `${STATION_MASK_ROOT}/classic-rock.svg`,

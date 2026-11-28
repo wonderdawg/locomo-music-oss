@@ -1494,7 +1494,7 @@ export function LocomoMusicStudio(props: {
               "category-grid--existing": categorySet() === "existing",
               "grid-cols-3 auto-rows-[minmax(92px,1fr)] overflow-y-auto":
                 categorySet() === "experimental",
-              "grid-cols-[repeat(20,minmax(0,1fr))] grid-rows-[repeat(2,196px)_repeat(3,130.5px)] content-start overflow-hidden":
+              "grid-cols-[repeat(20,minmax(0,1fr))] grid-rows-[repeat(2,196px)_repeat(4,96px)] content-start overflow-hidden":
                 categorySet() === "existing",
             }}
           >
@@ -1521,7 +1521,7 @@ export function LocomoMusicStudio(props: {
                     "col-span-10":
                       categorySet() === "existing" &&
                       isFeaturedExistingCategoryTile(item),
-                    "col-span-4":
+                    "col-span-5":
                       categorySet() === "existing" &&
                       !isFeaturedExistingCategoryTile(item),
                     "border-locomo-surface/45 bg-locomo-foreground":

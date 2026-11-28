@@ -83,12 +83,12 @@ start. Native compilation can take substantially longer than the model-free
 checks.
 
 The source repository contains no model weights. When the user explicitly
-starts model setup in the app, it downloads four GGUF files from
+starts model setup in the app, it downloads five GGUF files from
 `Serveurperso/ACE-Step-1.5-GGUF` at pinned revision
 `9b3707625776cc4cf775e9b12ab82f9fe48335ff`. Each file is accepted only after
 its exact byte count and SHA-256 match the local manifest. A transfer is
 aborted and its partial file removed as soon as it exceeds the pinned byte
-count. The installed model set is about 10.9 GB and setup requires at least
+count. The installed model set is about 13.4 GB and setup requires at least
 16 GiB free.
 
 ## Ad-hoc-signed community package

@@ -85,6 +85,21 @@ describe("ACE-Step C++ Q8 adapter", () => {
     expect(hasGeneratedLyrics("[Verse 1]\nOh yeah\n[Chorus]\nFeel the pulse")).toBe(true);
   });
 
+  it("renders new Math Rock songs with the SFT sampler", () => {
+    const payload = createCppGenerationPayload({
+      categoryKey: "existing/math-rock",
+      mode: "create",
+      prompt: "Instrumental math rock",
+      lyrics: "",
+      duration: 180,
+    }, 73);
+    expect(payload).toMatchObject({
+      synth_model: "acestep-v15-sft-Q8_0.gguf",
+      inference_steps: 50,
+      guidance_scale: 7,
+    });
+  });
+
   it("maps Lyrics On through the exact two-stage planner settings", () => {
     const payload = createCppGenerationPayload(
       {

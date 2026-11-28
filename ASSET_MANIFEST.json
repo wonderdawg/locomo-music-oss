@@ -74,6 +74,11 @@
       "sha256": "9b9a51ab29baf1b6a4808389076bb494808ccb2d31d2ca365c8ec8e1d3feaacf"
     },
     {
+      "bytes": 253,
+      "path": "src/renderer/public/assets/station-masks/math-rock.svg",
+      "sha256": "5271730df10cb78969dcc1e2c99fd14623984ab55744978146a7691a212848a1"
+    },
+    {
       "bytes": 12314,
       "path": "src/renderer/public/assets/station-masks/progressive-metal.svg",
       "sha256": "4af67f6fc63be9f12b10c186b85441865ef89bb33f3e7e8b1c8e7fab9322f3ad"

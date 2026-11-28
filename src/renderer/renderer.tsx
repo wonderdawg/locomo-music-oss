@@ -56,7 +56,7 @@ function MemoryIndicator() {
     modelBytes: 0,
     generationActive: false,
     model:
-      "ACE-Step/acestep-v15-xl-turbo + ACE-Step/acestep-5Hz-lm-4B",
+      "ACE-Step XL Turbo / SFT Q8 + 4B Q8",
     measuredAt: Date.now(),
   };
   const [status, setStatus] = createSignal(empty);
@@ -280,7 +280,7 @@ function RuntimeSetupSurface(props: {
             Set up local music generation
           </p>
           <p class="mt-1 text-[11px] leading-4 text-locomo-contrast/60">
-            Browse and play now. Downloads about 10.9 GB. Requires 16 GB
+            Browse and play now. Downloads about 13.4 GB. Requires 16 GB
             free.
           </p>
           <p class="mt-1 text-[10px] leading-4 text-locomo-contrast/55">

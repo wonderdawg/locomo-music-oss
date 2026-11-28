@@ -167,7 +167,7 @@ button {
   gap: var(--category-grid-gap);
   grid-template-rows:
     repeat(2, var(--category-grid-featured-track-height))
-    repeat(3, var(--category-grid-standard-track-height));
+    repeat(4, minmax(0, 1fr));
 }
 
 .locomo-studio[data-height-layout="compact"] .category-card {

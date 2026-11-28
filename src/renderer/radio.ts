@@ -9,6 +9,7 @@ import type {
 import {
   EXISTING_LATIN_HOUSE_CATEGORY_KEY,
   existingCategoryKeyForName,
+  MATH_ROCK_CATEGORY_KEY,
 } from "../shared/music-categories";
 import {
   resolveLocomoMusicCategory,
@@ -158,16 +159,18 @@ export function createCategoryGenerationRequest(
     if (!category.fixedPrompt) {
       throw new Error(`Missing fixed prompt for category: ${category.key}`);
     }
+    const mathRock = category.key === MATH_ROCK_CATEGORY_KEY;
     return {
+      ...(mathRock ? { bpm: 150, keyScale: "F# minor" } : {}),
       categoryKey: category.key,
       mode: category.behavior.mode,
       station: category.name,
-      prompt: instrumental
+      prompt: instrumental || mathRock
         ? category.fixedPrompt.production
         : (category.fixedPrompt.lyricsOnPrompt ??
           `${category.fixedPrompt.production} ${category.fixedPrompt.vocals}`),
       promptRecipeVersion: "custom",
-      lyrics: instrumental
+      lyrics: instrumental || mathRock
         ? category.behavior.lyricsOff
         : category.behavior.lyricsOn,
       duration: durationSeconds ?? category.behavior.duration,

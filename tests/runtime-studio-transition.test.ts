@@ -209,10 +209,10 @@ describe("runtime readiness studio continuity", () => {
     expect(ghostMarkup).not.toContain("<img");
     expect(ghostMarkup).not.toContain("<image");
     expect(ghostMarkup).not.toMatch(/\b(?:src|xlink:href)=/u);
-    expect(ghostMarkup.match(/<use href="#/gu)).toHaveLength(19);
+    expect(ghostMarkup.match(/<use href="#/gu)).toHaveLength(20);
     expect(new Set(useIDs)).toEqual(new Set(symbolIDs));
-    expect(symbolIDs).toHaveLength(19);
-    expect(inlinePathGeometry).toHaveLength(19);
+    expect(symbolIDs).toHaveLength(20);
+    expect(inlinePathGeometry).toHaveLength(20);
     expect(new Set(inlinePathGeometry)).toEqual(
       new Set(approvedPathGeometry),
     );
@@ -229,9 +229,9 @@ describe("runtime readiness studio continuity", () => {
     ).toHaveLength(4);
     expect(
       ghostMarkup.match(/data-startup-card="standard"/gu),
-    ).toHaveLength(15);
+    ).toHaveLength(16);
     expect(ghostMarkup.match(/class="startup-ghost__label"/gu)).toHaveLength(
-      19,
+      20,
     );
     expect(ghostMarkup.match(/class="startup-ghost__badge"/gu)).toHaveLength(
       3,
@@ -243,7 +243,7 @@ describe("runtime readiness studio continuity", () => {
       "grid-template-columns: repeat(20, minmax(0, 1fr));",
     );
     expect(ghostStyles).toContain("grid-column: span 10;");
-    expect(ghostStyles).toContain("grid-column: span 4;");
+    expect(ghostStyles).toContain("grid-column: span 5;");
     expect(ghostStyles).toContain("opacity: 0.11;");
     expect(ghostStyles).not.toContain("url(");
     expect(ghostStyles).not.toContain("animation");

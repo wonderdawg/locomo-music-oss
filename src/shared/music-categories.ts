@@ -1,3 +1,5 @@
+export const MATH_ROCK_CATEGORY_KEY = "existing/math-rock" satisfies MusicCategoryKey;
+
 export const MUSIC_CATEGORY_SETS = ["existing", "experimental"] as const;
 
 export type MusicCategorySet = (typeof MUSIC_CATEGORY_SETS)[number];
@@ -12,6 +14,7 @@ export const EXISTING_CATEGORY_IDENTITIES = Object.freeze([
   { key: "existing/synth-pop", name: "Synth-pop" },
   { key: "existing/dance-pop", name: "Dance-pop" },
   { key: "existing/indie-pop", name: "Indie pop" },
+  { key: MATH_ROCK_CATEGORY_KEY, name: "Math Rock" },
   { key: "existing/classic-rock", name: "Classic rock" },
   { key: "existing/punk-rock", name: "Punk rock" },
   { key: "existing/alternative", name: "Alternative" },

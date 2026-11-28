@@ -13,13 +13,14 @@ import type {
   MusicGenerationRequest,
   MusicTrack,
 } from "../shared/app-contract";
-import { EXISTING_INDIE_POP_CATEGORY_KEY } from "../shared/music-categories";
+import { EXISTING_INDIE_POP_CATEGORY_KEY, MATH_ROCK_CATEGORY_KEY } from "../shared/music-categories";
 import {
   readRetainedAnotherTakeSource,
   type RetainedPlannerRequest,
 } from "./another-take-source";
 import {
   CPP_Q8_RUNTIME_MANIFEST,
+  MATH_ROCK_SYNTH_MODEL,
   resolveCppRuntimeLocations,
 } from "./cpp-runtime-manifest";
 import {
@@ -86,6 +87,7 @@ export function createCppGenerationPayload(
   input: MusicGenerationRequest,
   seed: number,
 ) {
+  const mathRock = input.mode === "create" && input.categoryKey === MATH_ROCK_CATEGORY_KEY;
   return {
     caption: input.prompt,
     lyrics:
@@ -93,7 +95,7 @@ export function createCppGenerationPayload(
     bpm: input.bpm ?? 0,
     duration: input.duration,
     keyscale: input.keyScale ?? "",
-    timesignature: "",
+    timesignature: mathRock ? "4" : "",
     vocal_language: resolveMusicVocalLanguage(input),
     seed,
     lm_batch_size: 1,
@@ -105,13 +107,13 @@ export function createCppGenerationPayload(
     lm_negative_prompt: "",
     use_cot_caption: true,
     audio_codes: "",
-    inference_steps: 8,
-    guidance_scale: 0,
+    inference_steps: mathRock ? 50 : 8,
+    guidance_scale: mathRock ? 7 : 0,
     shift: 0,
     dcw_scaler: 0,
     dcw_high_scaler: 0,
     dcw_mode: "low",
-    audio_cover_strength: input.mode === "cover" ? 1 : 0.2,
+    audio_cover_strength: input.mode === "cover" || mathRock ? 1 : 0.2,
     cover_noise_strength: 0,
     repainting_start:
       input.mode === "extend"
@@ -133,7 +135,7 @@ export function createCppGenerationPayload(
     output_format: "wav16",
     peak_clip: 0,
     mp3_bitrate: 128,
-    synth_model: SYNTH_MODEL,
+    synth_model: mathRock ? MATH_ROCK_SYNTH_MODEL : SYNTH_MODEL,
     lm_model: PLANNER_MODEL,
     adapter: "",
     adapter_scale: 1,
@@ -473,6 +475,7 @@ export function createCppMusicService(options: {
     if (
       props.cli?.max_batch !== 1 ||
       !props.models?.dit?.includes(expected.dit) ||
+      !props.models.dit.includes(MATH_ROCK_SYNTH_MODEL) ||
       !props.models.embedding?.includes(expected.embedding) ||
       !props.models.lm?.includes(expected.lm) ||
       !props.models.vae?.includes(expected.vae)
@@ -866,7 +869,7 @@ export function createCppMusicService(options: {
       port: activeServerPort,
       sourceRevision: CPP_Q8_RUNTIME_MANIFEST.source.revision,
       mainModel: {
-        path: path.join(runtime.models, SYNTH_MODEL),
+        path: path.join(runtime.models, payload.synth_model),
         repository: CPP_Q8_RUNTIME_MANIFEST.models.repository,
         revision: CPP_Q8_RUNTIME_MANIFEST.models.revision,
       },
@@ -881,7 +884,7 @@ export function createCppMusicService(options: {
       request: {
         duration: payload.duration,
         inferenceSteps: payload.inference_steps,
-        model: SYNTH_MODEL,
+        model: payload.synth_model,
         promptRecipeVersion: input.promptRecipeVersion,
         sampleMode: input.lyrics === "__AUTO__",
         thinking: true,
